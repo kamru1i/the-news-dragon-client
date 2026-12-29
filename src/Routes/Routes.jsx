@@ -8,12 +8,14 @@ import Login from "../Pages/Login/Login/Login";
 import Register from "../Pages/Login/Register/Register";
 import PrivateRoute from "./PrivateRoute";
 import Terms from "../Pages/Shared/Terms/Terms";
+import ErrorPage from "../Pages/Shared/ErrorPage/ErrorPage";
 import { fetchCategoryNews, fetchNewsById } from "../config/api";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <LoginLayout></LoginLayout>,
+    errorElement: <ErrorPage></ErrorPage>,
     children: [
       {
         path: "/",
@@ -36,6 +38,7 @@ const router = createBrowserRouter([
   {
     path: "/category",
     element: <Main></Main>,
+    errorElement: <ErrorPage></ErrorPage>,
     children: [
       {
         path: ":id",
@@ -47,6 +50,7 @@ const router = createBrowserRouter([
   {
     path: "/news",
     element: <NewsLayout></NewsLayout>,
+    errorElement: <ErrorPage></ErrorPage>,
     children: [
       {
         path: ":id",

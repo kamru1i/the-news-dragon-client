@@ -1,15 +1,16 @@
-import React, { useContext } from "react";
+import React from "react";
 import logo from "../../../assets/logo.png";
 import moment from "moment";
-import Button from "react-bootstrap/Button";
-import { Container } from "react-bootstrap";
-import Marquee from "react-fast-marquee";
+import { Button, Container } from "react-bootstrap";
+import MarqueeModule from "react-fast-marquee";
+
+const Marquee = MarqueeModule?.default || MarqueeModule;
 
 const Header = () => {
   return (
     <Container className="mt-4">
       <div className="text-center">
-        <img src={logo} alt="" />
+        <img src={logo} alt="The News Dragon" />
         <p className="text-secondary">
           <small>Journalism Without Fear or Favour</small>
         </p>

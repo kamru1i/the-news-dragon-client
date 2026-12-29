@@ -1,6 +1,5 @@
 import React, { useContext } from "react";
-import Button from "react-bootstrap/Button";
-import { Container, Nav, Navbar } from "react-bootstrap";
+import { Button, Container, Nav, Navbar } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { FaUserCircle } from "react-icons/fa";
 import { AuthContext } from "../../../AuthProviders/AuthProviders";

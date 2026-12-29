@@ -2,6 +2,8 @@
 
 **The News Dragon** is a portfolio-ready full-stack news portal test and practice web application built with **React 19**, **Vite 8**, **React Router v7**, **React-Bootstrap**, and **Firebase Authentication**. It showcases category-based news browsing, server-side search/filtering/sorting/pagination, saved bookmarks, dark mode, protected routes, 1-click demo reader access, and automated CI/CD deployment consuming its companion backend ([the-news-dragon-server](https://github.com/kamru1i/the-news-dragon-server)).
 
+![The News Dragon Preview](./docs/preview.png)
+
 ---
 
 ## Live Links & Repositories

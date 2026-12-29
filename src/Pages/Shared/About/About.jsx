@@ -17,7 +17,7 @@ const About = () => {
             reading flows, and Firebase Authentication.
           </Card.Text>
           <Card.Text className="text-secondary mb-4">
-            The frontend runs on <strong>React 18</strong>,{" "}
+            The frontend runs on <strong>React 19</strong>,{" "}
             <strong>Vite 8</strong>, <strong>React Router v7</strong>,{" "}
             <strong>React-Bootstrap</strong>, and{" "}
             <strong>Firebase Auth</strong> (hosted on Firebase Hosting with

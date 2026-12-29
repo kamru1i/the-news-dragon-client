@@ -30,7 +30,7 @@
 
 ## Tech Stack
 
-- **Frontend Framework & Bundler:** React 18, Vite 8 (`@vitejs/plugin-react`)
+- **Frontend Framework & Bundler:** React 19, Vite 8 (`@vitejs/plugin-react`)
 - **Routing:** React Router v7 (`react-router-dom`)
 - **UI & Components:** Bootstrap 5, React-Bootstrap 2, React Icons 5, `react-fast-marquee`, custom `StarRating` component
 - **Authentication:** Firebase v13 (`firebase/auth`)

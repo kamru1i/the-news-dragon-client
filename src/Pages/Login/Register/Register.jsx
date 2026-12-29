@@ -1,31 +1,45 @@
 import React, { useContext, useState } from "react";
 import { Button, Container, Form } from "react-bootstrap";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../../AuthProviders/AuthProviders";
 
-const Register = () => {
-  const { createUser } = useContext(AuthContext);
-  const [accepted, setAccepted] = useState(false);
+const isValidHttpUrl = (value) => {
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+};
 
-  const handleRegister = (event) => {
+const Register = () => {
+  const { createUser, updateUserProfile } = useContext(AuthContext);
+  const [accepted, setAccepted] = useState(false);
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+
+  const handleRegister = async (event) => {
     event.preventDefault();
+    setError("");
     const form = event.target;
 
-    const name = form.name.value;
-    const photo = form.photo.value;
-    const email = form.email.value;
+    const name = form.name.value.trim();
+    const photo = form.photo.value.trim();
+    const email = form.email.value.trim();
     const password = form.password.value;
 
-    console.log(name, photo, email, password);
+    if (photo && !isValidHttpUrl(photo)) {
+      setError("Photo URL must be a valid http:// or https:// address.");
+      return;
+    }
 
-    createUser(email, password)
-      .then((result) => {
-        const loggedUser = result.user;
-        console.log(loggedUser);
-      })
-      .catch((error) => {
-        console.log(error);
-      });
+    try {
+      await createUser(email, password);
+      await updateUserProfile(name, photo);
+      navigate("/", { replace: true });
+    } catch (err) {
+      setError(err?.message || "Registration failed. Please try again.");
+    }
   };
 
   const handleTerms = (event) => {
@@ -33,10 +47,10 @@ const Register = () => {
   };
 
   return (
-    <Container className="w-25 mx-aotu">
+    <Container className="mx-auto mt-4" style={{ maxWidth: "420px" }}>
       <h3>Please Register</h3>
       <Form onSubmit={handleRegister}>
-        <Form.Group className="mb-3" controlId="formBasicEmail">
+        <Form.Group className="mb-3" controlId="formBasicName">
           <Form.Label>Name</Form.Label>
           <Form.Control
             type="text"
@@ -45,13 +59,12 @@ const Register = () => {
             placeholder="Your name"
           />
         </Form.Group>
-        <Form.Group className="mb-3" controlId="formBasicEmail">
+        <Form.Group className="mb-3" controlId="formBasicPhoto">
           <Form.Label>Photo URL</Form.Label>
           <Form.Control
-            type="text"
+            type="url"
             name="photo"
-            required
-            placeholder="Photo URL"
+            placeholder="https://example.com/photo.jpg"
           />
         </Form.Group>
         <Form.Group className="mb-3" controlId="formBasicEmail">
@@ -70,12 +83,14 @@ const Register = () => {
             type="password"
             name="password"
             required
+            minLength={6}
             placeholder="Password"
           />
         </Form.Group>
         <Form.Group className="mb-3" controlId="formBasicCheckbox">
           <Form.Check
-            onClick={handleTerms}
+            checked={accepted}
+            onChange={handleTerms}
             type="checkbox"
             name="accept"
             label={
@@ -85,7 +100,9 @@ const Register = () => {
             }
           />
         </Form.Group>
-        <Form.Text></Form.Text>
+        {error && (
+          <Form.Text className="text-danger d-block mb-2">{error}</Form.Text>
+        )}
         <Button variant="primary" disabled={!accepted} type="submit">
           Register
         </Button>
@@ -93,7 +110,6 @@ const Register = () => {
         <Form.Text className="text-success">
           Already have an account? <Link to="/login">Login</Link>
         </Form.Text>
-        <Form.Text className="text-success"></Form.Text>
       </Form>
     </Container>
   );

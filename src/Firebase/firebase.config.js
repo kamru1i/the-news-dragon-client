@@ -1,7 +1,5 @@
 import { initializeApp } from "firebase/app";
 
-console.log("Environment Variable", import.meta.env.VITE_APIKEY);
-
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_APIKEY,
   authDomain: import.meta.env.VITE_AUTHDOMAIN,
@@ -11,6 +9,10 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_APPID,
 };
 
-const app = initializeApp(firebaseConfig);
+export const isFirebaseConfigured = Boolean(
+  firebaseConfig.apiKey && firebaseConfig.projectId
+);
+
+const app = isFirebaseConfigured ? initializeApp(firebaseConfig) : null;
 
 export default app;

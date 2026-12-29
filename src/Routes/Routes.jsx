@@ -8,6 +8,7 @@ import Login from "../Pages/Login/Login/Login";
 import Register from "../Pages/Login/Register/Register";
 import PrivateRoute from "./PrivateRoute";
 import Terms from "../Pages/Shared/Terms/Terms";
+import { fetchCategoryNews, fetchNewsById } from "../config/api";
 
 const router = createBrowserRouter([
   {
@@ -17,7 +18,6 @@ const router = createBrowserRouter([
       {
         path: "/",
         element: <Navigate to="/category/0"></Navigate>,
-        // loader: () => fetch("https://the-news-dragon-server-kamrulislam2.vercel.app/news"),
       },
       {
         path: "/login",
@@ -40,10 +40,7 @@ const router = createBrowserRouter([
       {
         path: ":id",
         element: <Category></Category>,
-        loader: ({ params }) =>
-          fetch(
-            `https://the-news-dragon-server-kamrulislam2.vercel.app/categories/${params.id}`
-          ),
+        loader: ({ params }) => fetchCategoryNews(params.id),
       },
     ],
   },
@@ -58,10 +55,7 @@ const router = createBrowserRouter([
             <News></News>
           </PrivateRoute>
         ),
-        loader: ({ params }) =>
-          fetch(
-            `https://the-news-dragon-server-kamrulislam2.vercel.app/news/${params.id}`
-          ),
+        loader: ({ params }) => fetchNewsById(params.id),
       },
     ],
   },

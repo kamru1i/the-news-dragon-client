@@ -1,17 +1,30 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { fetchCategories } from "../../../config/api";
 
 const LeftNav = () => {
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    fetch("https://the-news-dragon-server-kamrulislam2.vercel.app/categories")
-      .then((res) => res.json())
-      .then((data) => setCategories(data))
-      .catch((error) => {
-        console.error(error);
+    let isMounted = true;
+
+    fetchCategories()
+      .then((data) => {
+        if (isMounted && Array.isArray(data)) {
+          setCategories(data);
+        }
+      })
+      .catch(() => {
+        if (isMounted) {
+          setCategories([]);
+        }
       });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
+
   return (
     <div>
       <h4>All Category</h4>

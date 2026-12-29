@@ -8,12 +8,8 @@ import { AuthContext } from "../../../AuthProviders/AuthProviders";
 const NavigationBar = () => {
   const { user, logOut } = useContext(AuthContext);
 
-  const handleLogOut = (event) => {
-    logOut()
-      .then()
-      .catch((error) => {
-        console.log(error);
-      });
+  const handleLogOut = () => {
+    logOut().catch(() => {});
   };
 
   return (
@@ -23,14 +19,18 @@ const NavigationBar = () => {
           <Navbar.Toggle aria-controls="responsive-navbar-nav" />
           <Navbar.Collapse id="responsive-navbar-nav">
             <Nav className="mx-auto">
-              <Link to="/">Home</Link>
-
+              <Nav.Link as={Link} to="/category/0">
+                Home
+              </Nav.Link>
               <Nav.Link>About</Nav.Link>
               <Nav.Link>Career</Nav.Link>
             </Nav>
-            <Nav>
+            <Nav className="align-items-center gap-2">
               {user && (
-                <FaUserCircle style={{ fontSize: "2rem" }}></FaUserCircle>
+                <FaUserCircle
+                  style={{ fontSize: "2rem" }}
+                  title={user.displayName || user.email || "User"}
+                />
               )}
 
               {user ? (
@@ -38,9 +38,9 @@ const NavigationBar = () => {
                   Logout
                 </Button>
               ) : (
-                <Link to="/login">
-                  <Button variant="dark">Login</Button>
-                </Link>
+                <Button as={Link} to="/login" variant="dark">
+                  Login
+                </Button>
               )}
             </Nav>
           </Navbar.Collapse>

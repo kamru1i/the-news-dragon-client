@@ -5,11 +5,12 @@ import NewsCard from "../NewsCard/NewsCard";
 const Category = () => {
   const { id } = useParams();
   const categoryNews = useLoaderData();
+  const list = Array.isArray(categoryNews) ? categoryNews : [];
 
   return (
     <div>
-      {id && <h2>This Category News: {categoryNews.length}</h2>}
-      {categoryNews.map((news) => (
+      {id && <h2>This Category News: {list.length}</h2>}
+      {list.map((news) => (
         <NewsCard key={news._id} news={news}></NewsCard>
       ))}
     </div>

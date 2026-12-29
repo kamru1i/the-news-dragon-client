@@ -1,15 +1,9 @@
 import moment from "moment";
 import React from "react";
 import { Card, Image } from "react-bootstrap";
-import {
-  FaEye,
-  FaRegBookmark,
-  FaRegStar,
-  FaShareAlt,
-  FaStar,
-} from "react-icons/fa";
-import Rating from "react-rating";
+import { FaEye, FaRegBookmark, FaShareAlt } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import StarRating from "../../Shared/StarRating/StarRating";
 
 const NewsCard = ({ news }) => {
   const { _id, title, details, image_url, author, rating, total_view } = news;
@@ -21,7 +15,11 @@ const NewsCard = ({ news }) => {
         <div className="flex-grow-1">
           <p className="m-0">{author?.name}</p>
           <p className="m-0">
-            <small>{moment(author?.published_date).format("yyyy-mm-D")}</small>
+            <small>
+              {author?.published_date
+                ? moment(author.published_date).format("YYYY-MM-DD")
+                : "Unknown date"}
+            </small>
           </p>
         </div>
         <div className="d-inline-flex gap-2">
@@ -45,13 +43,7 @@ const NewsCard = ({ news }) => {
       </Card.Body>
       <Card.Footer className="text-muted d-flex align-items-center">
         <div className="d-flex align-items-center gap-2 flex-grow-1">
-          <Rating
-            placeholderRating={rating.number}
-            readonly
-            emptySymbol={<FaRegStar></FaRegStar>}
-            placeholderSymbol={<FaStar className="text-warning"></FaStar>}
-            fullSymbol={<FaStar></FaStar>}
-          ></Rating>
+          <StarRating value={rating?.number ?? 0} />
           <span className="mb-0">{rating?.number}</span>
         </div>
         <div className="d-flex gap-2 align-items-center">

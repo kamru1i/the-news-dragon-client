@@ -5,12 +5,12 @@ import qZone3 from "../../../assets/qZone3.png";
 
 const QZone = () => {
   return (
-    <div className="bg-light text-center mt-4 rounded p-3">
-      <h4 className="text-start">Q-Zone</h4>
-      <div>
-        <img src={qZone1} alt="" />
-        <img src={qZone2} alt="" />
-        <img src={qZone3} alt="" />
+    <div className="bg-body-tertiary border text-center mt-4 rounded p-3">
+      <h4 className="text-start mb-3">Q-Zone</h4>
+      <div className="d-flex flex-column gap-3">
+        <img src={qZone1} alt="Swimming" className="img-fluid rounded" />
+        <img src={qZone2} alt="Class" className="img-fluid rounded" />
+        <img src={qZone3} alt="Playground" className="img-fluid rounded" />
       </div>
     </div>
   );

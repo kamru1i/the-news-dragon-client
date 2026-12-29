@@ -11,6 +11,18 @@ async function parseJsonResponse(res, allowEmpty = false) {
   return JSON.parse(text);
 }
 
+function buildQueryString(params = {}) {
+  const searchParams = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value === undefined || value === null || value === "" || value === false) {
+      return;
+    }
+    searchParams.set(key, String(value));
+  });
+  const qs = searchParams.toString();
+  return qs ? `?${qs}` : "";
+}
+
 export async function fetchCategories() {
   const res = await fetch(`${API_BASE_URL}/categories`);
   if (!res.ok) {
@@ -19,9 +31,19 @@ export async function fetchCategories() {
   return parseJsonResponse(res);
 }
 
-export async function fetchCategoryNews(id) {
+export async function fetchTrendingNews(limit = 6) {
+  const qs = buildQueryString({ limit });
+  const res = await fetch(`${API_BASE_URL}/news/trending${qs}`);
+  if (!res.ok) {
+    throw new Error(`Failed to load trending news (status ${res.status})`);
+  }
+  return parseJsonResponse(res);
+}
+
+export async function fetchCategoryNews(id, params = {}) {
   const safeId = encodeURIComponent(String(id ?? "0"));
-  const res = await fetch(`${API_BASE_URL}/categories/${safeId}`);
+  const qs = buildQueryString(params);
+  const res = await fetch(`${API_BASE_URL}/categories/${safeId}${qs}`);
   if (!res.ok) {
     throw new Error(`Failed to load category news (status ${res.status})`);
   }

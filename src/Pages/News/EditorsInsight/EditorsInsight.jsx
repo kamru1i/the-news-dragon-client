@@ -33,11 +33,11 @@ const EditorsInsight = () => {
       <Row xs={1} md={2} lg={3} className="g-4">
         {INSIGHTS.map((item) => (
           <Col key={item.id}>
-            <Card className="border-0 h-100">
+            <Card className="border-0 h-100 bg-transparent">
               <Card.Img variant="top" src={item.image} alt={item.title} />
               <Card.Body className="p-0 mt-3">
                 <Card.Title>{item.title}</Card.Title>
-                <Card.Footer className="text-muted bg-white d-inline-flex align-items-center gap-2 border-0 p-0">
+                <Card.Footer className="text-muted bg-transparent d-inline-flex align-items-center gap-2 border-0 p-0">
                   <FaRegCalendar />
                   <span>{item.date}</span>
                 </Card.Footer>

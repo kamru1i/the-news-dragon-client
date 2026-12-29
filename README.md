@@ -1,6 +1,6 @@
 # The News Dragon — Client
 
-**The News Dragon** is a news portal test and practice web application built with **React**, **Vite**, **React Router**, **React-Bootstrap**, and **Firebase Authentication**. It was created to practice modern single-page application (SPA) routing, category-based content filtering, protected routes, Firebase user authentication, and REST API integration with its companion backend ([the-news-dragon-server](https://github.com/kamru1i/the-news-dragon-server)).
+**The News Dragon** is a portfolio-ready full-stack news portal test and practice web application built with **React 19**, **Vite 8**, **React Router v7**, **React-Bootstrap**, and **Firebase Authentication**. It showcases category-based news browsing, server-side search/filtering/sorting/pagination, saved bookmarks, dark mode, protected routes, 1-click demo reader access, and automated CI/CD deployment consuming its companion backend ([the-news-dragon-server](https://github.com/kamru1i/the-news-dragon-server)).
 
 ---
 
@@ -14,26 +14,28 @@
 
 ## Key Features
 
-- **Category-Based News Browsing:** Dynamically loads news categories (`All News`, `Breaking News`, `Regular News`, `International News`, `Sports`, `Entertainment`, `Culture`, `Arts`) from the backend API and filters articles cleanly via `/category/:id`.
-- **Newspaper-Style Multi-Column Layout:**
-  - **Header:** Brand logo, tagline, live formatted date (`Moment.js`), and a scrolling "Latest" breaking-news ticker (`react-fast-marquee`).
-  - **Three-Column Home Layout (`Main`):** Category sidebar (`LeftNav`), main news feed (`NewsCard`), and right sidebar (`RightNav` with social links and `Q-Zone`).
-  - **Article Detail Layout (`NewsLayout`):** Full news article view paired with an `EditorsInsight` card grid.
-- **News Feed Cards:** Displays article title, cover image, author avatar and formatted publication date (`YYYY-MM-DD`), fractional 5-star rating display (`StarRating`), total views, and a truncated preview linking to the full article.
-- **Firebase Authentication & Protected Routes:**
-  - Email and password **Registration** (including display name, validated `http://`/`https://` photo URL, and Terms & Conditions checkbox) and **Login** backed by Firebase Auth.
-  - Full article pages (`/news/:id`) are protected by `PrivateRoute` — unauthenticated users are redirected to `/login` and safely returned to their target article after signing in.
-  - Persistent authentication state via `onAuthStateChanged` and clean error handling without console credential leaks.
-- **Custom Route Error Boundary:** Friendly fallback `ErrorPage` when a route or API request encounters an unexpected error.
+- **Server-Side Search, Filter, Sort & Pagination:**
+  - Live debounced search across headlines, article details, and author names.
+  - Filter pills (`All`, `Trending`, `Today's Pick`) and sorting (`Default`, `Most Viewed`, `Top Rated`, `Latest Published`).
+  - Paginated results (`6` per page) backed directly by the Express 5 REST API with shimmer skeleton loading states.
+- **Dynamic Breaking News Ticker:** Header marquee pulls live trending headlines from `GET /news/trending` and links directly to each article.
+- **Bookmarks & Share Actions:** Save/remove articles to a persistent `Saved Articles` feed (`/bookmarks`) backed by `localStorage` with a live badge counter in the navbar, plus 1-click share link copying with inline `"Copied"` feedback.
+- **Dark / Light Mode:** Native Bootstrap `5.3` theme switching (`data-bs-theme`) with pre-paint persistence so there is zero flash on reload.
+- **Firebase Auth & 1-Click Demo Reader Login:**
+  - Email/Password registration (with validated `http://`/`https://` photo URL, display name, and terms acceptance), Google & GitHub popup sign-in, and real user avatar/name display in the navbar.
+  - **Try Demo Reader Account (1-Click)** button on `/login` for instant portfolio/client preview of protected full-article pages (`/news/:id`) without needing to register.
+  - Safe post-login redirect back to the requested article and `PrivateRoute` protection.
+- **Active Category Navigation & Responsive UI:** Highlighted active category pills (`NavLink`), custom brand SVG favicon, consistent card image ratios, custom `ErrorPage` boundary, and graceful fallbacks for missing author/date metadata.
+- **Route-Level Code Splitting & Bundle Optimization:** `React.lazy` + `Suspense` route loading with Rolldown chunk splitting (`firebase`, `vendor`, and route chunks).
 
 ---
 
 ## Tech Stack
 
-- **Frontend Framework & Bundler:** React 19, Vite 8 (`@vitejs/plugin-react`)
+- **Frontend Framework & Bundler:** React 19, Vite 8 (`@vitejs/plugin-react`, Rolldown code splitting)
 - **Routing:** React Router v7 (`react-router-dom`)
-- **UI & Components:** Bootstrap 5, React-Bootstrap 2, React Icons 5, `react-fast-marquee`, custom `StarRating` component
-- **Authentication:** Firebase v13 (`firebase/auth`)
+- **UI & Components:** Bootstrap 5.3 (Light/Dark themes), React-Bootstrap 2, React Icons 5, `react-fast-marquee`, custom `StarRating` component
+- **Authentication:** Firebase v13 (`firebase/auth`) + session-scoped Demo Reader preview
 - **Date Formatting:** Moment.js
 - **Hosting & CI/CD:** Firebase Hosting (`the-news-dragon-fad1b`) with GitHub Actions automatic deployment on push to `main` and preview deployments on pull requests
 
@@ -48,31 +50,37 @@ the-news-dragon-client/
 │       ├── firebase-hosting-merge.yml        # Auto-deploy live channel on push to main
 │       └── firebase-hosting-pull-request.yml # Preview channel deployment on PRs
 ├── public/
+│   └── favicon.svg                           # Custom brand favicon
 ├── src/
 │   ├── AuthProviders/
-│   │   └── AuthProviders.jsx                 # Firebase Auth context & session state
+│   │   └── AuthProviders.jsx                 # Firebase Auth + 1-click demo reader context
+│   ├── Contexts/
+│   │   ├── BookmarksProvider.jsx             # localStorage saved articles context
+│   │   └── ThemeProvider.jsx                 # Light / Dark mode context
 │   ├── Firebase/
 │   │   └── firebase.config.js                # Environment-driven Firebase initialization
 │   ├── Layouts/
-│   │   ├── LoginLayout.jsx                   # Layout for login, register, and terms pages
+│   │   ├── LoginLayout.jsx                   # Layout for login, register, about, career, terms
 │   │   ├── Main.jsx                          # 3-column news portal layout
 │   │   └── NewsLayout.jsx                    # Article detail layout
 │   ├── Pages/
+│   │   ├── Bookmarks/Bookmarks.jsx           # Saved articles feed
 │   │   ├── Home/
-│   │   │   ├── Category/Category.jsx         # Category news list page
-│   │   │   └── NewsCard/NewsCard.jsx         # Article preview card
+│   │   │   ├── Category/Category.jsx         # Searchable, filterable, paginated feed
+│   │   │   └── NewsCard/NewsCard.jsx         # Card with bookmark, share & badges
 │   │   ├── Login/
-│   │   │   ├── Login/Login.jsx               # Email/password login form
+│   │   │   ├── Login/Login.jsx               # Email/password + 1-click Demo login
 │   │   │   └── Register/Register.jsx         # Registration form with terms acceptance
 │   │   ├── News/
-│   │   │   ├── News.jsx                      # Protected full article view
-│   │   │   └── EditorsInsight/               # Related highlights grid
-│   │   └── Shared/                           # Header, NavigationBar, LeftNav, RightNav, QZone, Footer, StarRating, About, Career, Terms, ErrorPage
+│   │   │   ├── News.jsx                      # Protected full article view with actions
+│   │   │   └── EditorsInsight/               # Curated insight cards
+│   │   └── Shared/                           # Header, NavigationBar, LeftNav, RightNav, QZone, Footer, StarRating, About, Career, Terms, ErrorPage, PageLoader
 │   ├── Routes/
 │   │   ├── PrivateRoute.jsx                  # Route guard for authenticated pages
-│   │   └── Routes.jsx                        # React Router data router & loaders
+│   │   └── Routes.jsx                        # Lazy-loaded React Router data router
 │   ├── config/
 │   │   └── api.js                            # Centralized REST API helpers
+│   ├── index.css                             # Theme-aware styles & skeleton animations
 │   └── main.jsx                              # Application entry point
 ├── .env.example                              # Environment variable template
 ├── firebase.json                             # Firebase Hosting SPA rewrite config

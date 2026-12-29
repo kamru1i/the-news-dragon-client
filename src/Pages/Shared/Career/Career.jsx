@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 const Career = () => {
   return (
     <Container className="py-5" style={{ maxWidth: "720px" }}>
-      <Card className="p-4 shadow-sm border-0 bg-light">
+      <Card className="p-4 shadow-sm bg-body-tertiary border">
         <Card.Body>
           <Card.Title as="h2" className="mb-3">
             Careers at The News Dragon

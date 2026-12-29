@@ -1,17 +1,27 @@
+import React, { Suspense, lazy } from "react";
 import { Navigate, createBrowserRouter } from "react-router-dom";
 import Main from "../Layouts/Main";
-import Category from "../Pages/Home/Category/Category";
 import NewsLayout from "../Layouts/NewsLayout";
-import News from "../Pages/News/News";
 import LoginLayout from "../Layouts/LoginLayout";
-import Login from "../Pages/Login/Login/Login";
-import Register from "../Pages/Login/Register/Register";
 import PrivateRoute from "./PrivateRoute";
-import Terms from "../Pages/Shared/Terms/Terms";
-import About from "../Pages/Shared/About/About";
-import Career from "../Pages/Shared/Career/Career";
 import ErrorPage from "../Pages/Shared/ErrorPage/ErrorPage";
+import PageLoader from "../Pages/Shared/PageLoader/PageLoader";
 import { fetchCategoryNews, fetchNewsById } from "../config/api";
+
+const Category = lazy(() => import("../Pages/Home/Category/Category"));
+const News = lazy(() => import("../Pages/News/News"));
+const Login = lazy(() => import("../Pages/Login/Login/Login"));
+const Register = lazy(() => import("../Pages/Login/Register/Register"));
+const Terms = lazy(() => import("../Pages/Shared/Terms/Terms"));
+const About = lazy(() => import("../Pages/Shared/About/About"));
+const Career = lazy(() => import("../Pages/Shared/Career/Career"));
+const Bookmarks = lazy(() => import("../Pages/Bookmarks/Bookmarks"));
+
+const withSuspense = (Component) => (
+  <Suspense fallback={<PageLoader />}>
+    <Component />
+  </Suspense>
+);
 
 const router = createBrowserRouter([
   {
@@ -25,23 +35,23 @@ const router = createBrowserRouter([
       },
       {
         path: "/login",
-        element: <Login></Login>,
+        element: withSuspense(Login),
       },
       {
         path: "/register",
-        element: <Register></Register>,
+        element: withSuspense(Register),
       },
       {
         path: "/terms",
-        element: <Terms></Terms>,
+        element: withSuspense(Terms),
       },
       {
         path: "/about",
-        element: <About></About>,
+        element: withSuspense(About),
       },
       {
         path: "/career",
-        element: <Career></Career>,
+        element: withSuspense(Career),
       },
     ],
   },
@@ -52,8 +62,20 @@ const router = createBrowserRouter([
     children: [
       {
         path: ":id",
-        element: <Category></Category>,
-        loader: ({ params }) => fetchCategoryNews(params.id),
+        element: withSuspense(Category),
+        loader: ({ params }) =>
+          fetchCategoryNews(params.id, { page: 1, limit: 6 }),
+      },
+    ],
+  },
+  {
+    path: "/bookmarks",
+    element: <Main></Main>,
+    errorElement: <ErrorPage></ErrorPage>,
+    children: [
+      {
+        index: true,
+        element: withSuspense(Bookmarks),
       },
     ],
   },
@@ -64,11 +86,7 @@ const router = createBrowserRouter([
     children: [
       {
         path: ":id",
-        element: (
-          <PrivateRoute>
-            <News></News>
-          </PrivateRoute>
-        ),
+        element: <PrivateRoute>{withSuspense(News)}</PrivateRoute>,
         loader: ({ params }) => fetchNewsById(params.id),
       },
     ],

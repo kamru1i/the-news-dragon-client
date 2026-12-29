@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 const About = () => {
   return (
     <Container className="py-5" style={{ maxWidth: "720px" }}>
-      <Card className="p-4 shadow-sm border-0 bg-light">
+      <Card className="p-4 shadow-sm bg-body-tertiary border">
         <Card.Body>
           <Card.Title as="h2" className="mb-3">
             About The News Dragon
@@ -13,8 +13,9 @@ const About = () => {
           <Card.Text className="text-secondary">
             <strong>The News Dragon</strong> is a full-stack news portal test
             and practice project built to demonstrate modern single-page
-            application architecture, category-based news browsing, protected
-            reading flows, and Firebase Authentication.
+            application architecture, server-side search/filter/pagination,
+            bookmarks, dark mode, protected reading flows, and Firebase
+            Authentication.
           </Card.Text>
           <Card.Text className="text-secondary mb-4">
             The frontend runs on <strong>React 19</strong>,{" "}

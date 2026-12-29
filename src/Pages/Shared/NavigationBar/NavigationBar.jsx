@@ -21,8 +21,12 @@ const NavigationBar = () => {
               <Nav.Link as={Link} to="/category/0">
                 Home
               </Nav.Link>
-              <Nav.Link>About</Nav.Link>
-              <Nav.Link>Career</Nav.Link>
+              <Nav.Link as={Link} to="/about">
+                About
+              </Nav.Link>
+              <Nav.Link as={Link} to="/career">
+                Career
+              </Nav.Link>
             </Nav>
             <Nav className="align-items-center gap-2">
               {user && (

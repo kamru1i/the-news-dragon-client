@@ -8,6 +8,8 @@ import Login from "../Pages/Login/Login/Login";
 import Register from "../Pages/Login/Register/Register";
 import PrivateRoute from "./PrivateRoute";
 import Terms from "../Pages/Shared/Terms/Terms";
+import About from "../Pages/Shared/About/About";
+import Career from "../Pages/Shared/Career/Career";
 import ErrorPage from "../Pages/Shared/ErrorPage/ErrorPage";
 import { fetchCategoryNews, fetchNewsById } from "../config/api";
 
@@ -32,6 +34,14 @@ const router = createBrowserRouter([
       {
         path: "/terms",
         element: <Terms></Terms>,
+      },
+      {
+        path: "/about",
+        element: <About></About>,
+      },
+      {
+        path: "/career",
+        element: <Career></Career>,
       },
     ],
   },

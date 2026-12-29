@@ -16,11 +16,15 @@ const Header = () => {
         </p>
         <p>{moment().format("dddd, MMMM DD, YYYY")}</p>
       </div>
-      <div className="d-flex">
-        <Button variant="danger">Latest</Button>
-        <Marquee className="text-danger" pauseOnHover={true} speed={50}>
-          I can be a React component, multiple React components, or just some
-          text.
+      <div className="d-flex align-items-center gap-2 bg-light p-2 rounded">
+        <Button variant="danger" className="text-nowrap">
+          Latest
+        </Button>
+        <Marquee className="text-danger fw-medium" pauseOnHover={true} speed={50}>
+          Breaking: Biden Pledges Nearly $3 Billion To Ukraine In Largest U.S.
+          Military Aid Package Yet &nbsp;&nbsp;•&nbsp;&nbsp; Explore Breaking,
+          International, Sports, Culture, and Arts stories live on The News
+          Dragon.
         </Marquee>
       </div>
     </Container>

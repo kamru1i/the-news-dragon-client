@@ -67,7 +67,7 @@ the-news-dragon-client/
 │   │   ├── News/
 │   │   │   ├── News.jsx                      # Protected full article view
 │   │   │   └── EditorsInsight/               # Related highlights grid
-│   │   └── Shared/                           # Header, NavigationBar, LeftNav, RightNav, QZone, Footer, StarRating, Terms, ErrorPage
+│   │   └── Shared/                           # Header, NavigationBar, LeftNav, RightNav, QZone, Footer, StarRating, About, Career, Terms, ErrorPage
 │   ├── Routes/
 │   │   ├── PrivateRoute.jsx                  # Route guard for authenticated pages
 │   │   └── Routes.jsx                        # React Router data router & loaders
